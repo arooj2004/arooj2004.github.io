@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Churn Risk Analysis — Arooj Fatima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+
+    /* ---- Reset ---- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ---- Base page styles ---- */
+    body {
+      background-color: #F6F6F4;
+      background-image:
+        linear-gradient(rgba(27, 31, 29, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27, 31, 29, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #1B1F1D;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ---- Top bar with logo ---- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      padding: 32px 48px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background-color: #1B1F1D;
+      color: #F6F6F4;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      border-bottom: 3px solid #9E2B25;
+    }
+
+    /* ---- Shared page container ---- */
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 48px 96px;
+    }
+
+    /* ---- Section spacing ---- */
+    section {
+      margin-bottom: 72px;
+    }
+
+    section h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    section p {
+      font-size: 18px;
+      margin-bottom: 16px;
+      max-width: 640px;
+    }
+
+    /* ---- Intro block at top of page ---- */
+    .project-intro h1 {
+      font-size: 40px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .project-intro p {
+      font-size: 19px;
+    }
+
+    /* ---- Numbered method steps ---- */
+    .steps {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+      max-width: 640px;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background-color: #1B1F1D;
+      color: #F6F6F4;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      border-radius: 4px;
+    }
+
+    .steps li p {
+      margin-bottom: 0;
+      font-size: 17px;
+    }
+
+    /* ---- Key stats row ---- */
+    .stats-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .stat {
+      flex: 1 1 150px;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(27, 31, 29, 0.12);
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .stat .number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: #9E2B25;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat .label {
+      font-size: 14px;
+      color: #1B1F1D;
+    }
+
+    /* ---- Dashboard screenshots ---- */
+    .shot {
+      margin-bottom: 40px;
+    }
+
+    .shot img {
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(27, 31, 29, 0.15);
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .shot .caption {
+      font-size: 15px;
+      color: #1B1F1D;
+      opacity: 0.75;
+    }
+
+    /* ---- Caveats list ---- */
+    .caveats li {
+      font-size: 17px;
+      margin-bottom: 14px;
+      padding-left: 20px;
+      position: relative;
+      max-width: 640px;
+    }
+
+    .caveats li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #9E2B25;
+    }
+
+    /* ---- Repo link line ---- */
+    .repo-link {
+      display: inline-block;
+      font-size: 16px;
+      font-weight: 500;
+      border-bottom: 1.5px solid #1B1F1D;
+      padding-bottom: 2px;
+    }
+
+    /* ---- CTA buttons (shared with landing page) ---- */
+    .cta-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      border-radius: 4px;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid #1B1F1D;
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background-color: #9E2B25;
+      color: #F6F6F4;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #1B1F1D;
+      border: 1.5px solid #1B1F1D;
+    }
+
+    /* ---- Final CTA section, set apart ---- */
+    .final-cta {
+      background-color: #1B1F1D;
+      color: #F6F6F4;
+      padding: 64px 48px;
+      text-align: left;
+    }
+
+    .final-cta-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      color: #F6F6F4;
+      margin-bottom: 16px;
+    }
+
+    .final-cta p {
+      color: #F6F6F4;
+      opacity: 0.85;
+      font-size: 18px;
+      margin-bottom: 32px;
+    }
+
+    .final-cta .btn-secondary {
+      color: #F6F6F4;
+      border-color: #F6F6F4;
+    }
+
+    /* ---- Mobile ---- */
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 24px;
+      }
+
+      .wrap {
+        padding: 0 24px 64px;
+      }
+
+      .project-intro h1 {
+        font-size: 30px;
+      }
+
+      section h2 {
+        font-size: 24px;
+      }
+
+      .cta-row {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn {
+        text-align: center;
+      }
+
+      .final-cta {
+        margin: 0 -24px;
+        padding: 48px 24px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top bar: logo links back to landing page -->
+  <header class="topbar">
+    <a href="index.html" class="logo">AF</a>
+  </header>
+
+  <div class="wrap">
+
+    <!-- Intro: the claim for this specific project -->
+    <section class="project-intro">
+      <h1>Churn Risk Analysis: a weekly contact list, not a chart.</h1>
+      <p>Subscription billing and usage data, turned into a ranked list of exactly which customers to call before they cancel.</p>
+    </section>
+
+    <!-- The request -->
+    <section>
+      <h2>The request</h2>
+      <p>"Who's likely to cancel?" That's the question most teams get asked, and most answers stop at a churn rate or a dashboard full of bar charts. A number like that doesn't tell anyone who to call on Monday morning. I wanted to answer the real question underneath it: which specific customers, ranked by urgency, with a plain reason attached to each one.</p>
+    </section>
+
+    <!-- The method -->
+    <section>
+      <h2>The method</h2>
+      <ol class="steps">
+        <li><p>Cleaned the data. One column had 11 rows with missing billing info — all brand-new signups with zero tenure and no churn signal yet. Dropped them instead of guessing a number.</p></li>
+        <li><p>Checked churn against five factors: contract type, internet service, payment method, tenure, and monthly charges. Contract type showed the biggest gap by far — 42.7% churn on month-to-month vs. 2.8% on two-year contracts.</p></li>
+        <li><p>Looked at tenure and charges in bins, not averages. Tenure showed a real cliff: churn nearly halves once someone passes the 12-month mark.</p></li>
+        <li><p>Built a risk score out of those five factors, weighted by how sharp each one's cliff was. Max possible score: 8.</p></li>
+        <li><p>Validated the score against real outcomes before trusting it. Customers scoring 0 churned 1.2% of the time. Customers scoring 8 churned 73.1% of the time. Climbed cleanly, no reversals.</p></li>
+        <li><p>Applied the score to active customers only, and split them into three tiers: call this week, call this month, monitor. Built two Power BI dashboards — one for the segment-level story, one for the tiered call list itself.</p></li>
+      </ol>
+    </section>
+
+    <!-- The deliverable -->
+    <section>
+      <h2>The deliverable</h2>
+      <p>A validated risk score applied to 5,163 active customers, split into three tiers:</p>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="number">536</span>
+          <span class="label">call this week</span>
+        </div>
+        <div class="stat">
+          <span class="number">1,570</span>
+          <span class="label">call this month</span>
+        </div>
+        <div class="stat">
+          <span class="number">3,057</span>
+          <span class="label">monitor</span>
+        </div>
+      </div>
+
+      <div class="shot">
+        <img src="assets/risk-score-view.png" alt="Power BI dashboard showing the tiered risk score contact list, with 536 customers flagged to call this week">
+        <p class="caption">The contact list itself — ranked, tiered, filterable by urgency.</p>
+      </div>
+
+      <div class="shot">
+        <img src="assets/segment-view.png" alt="Power BI dashboard showing churn rate broken down by contract type, gender, internet service, and payment method">
+        <p class="caption">The segment view — where the risk factors came from before they became a score.</p>
+      </div>
+
+      <p>Full analysis, scoring logic, and both dashboards are in the repo: <a href="https://github.com/arooj2004/Churn-Risk-Analysis" target="_blank" rel="noopener" class="repo-link">github.com/arooj2004/Churn-Risk-Analysis</a></p>
+    </section>
+
+    <!-- Caveats -->
+    <section>
+      <h2>Caveats</h2>
+      <ul class="caveats">
+        <li>This runs on a static dataset, not a live billing feed — no real-time refresh, and the churn labels are historical, not live predictions.</li>
+        <li>The risk score is a simple point system, not a machine learning model. That's deliberate — every flagged customer comes with a plain reason, not a black-box probability.</li>
+        <li>The five factors are the ones this dataset showed strong signal on. A different subscription business would need its own validation pass before trusting the same weights.</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="final-cta-inner">
+      <h2>Want this built on your data?</h2>
+      <p>I turn churn data into a call list, not a chart. Message me and let's talk.</p>
+      <div class="cta-row">
+        <a href="https://www.linkedin.com/in/aroojfatiima" target="_blank" rel="noopener" class="btn btn-primary">Message me on LinkedIn</a>
+        <a href="mailto:aroojfatima1504@gmail.com" class="btn btn-secondary">Email me</a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
